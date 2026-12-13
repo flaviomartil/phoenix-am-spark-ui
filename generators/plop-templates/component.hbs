@@ -1,8 +1,20 @@
 import React from 'react';
-import { {{pascalCase componentName}}PropsBase } from './{{pascalCase componentName}}.types';
+import { cx } from '../internal/cx';
 
-const {{pascalCase componentName}} = (props: {{pascalCase componentName}}PropsBase) => {
-  return <></>;
-};
+export interface {{pascalCase componentName}}Props extends React.HTMLAttributes<HTMLDivElement> {
+  /** The content shown inside the {{pascalCase componentName}}. */
+  children?: React.ReactNode;
+}
 
-export default {{pascalCase componentName}};
+/**
+ * One sentence on what {{pascalCase componentName}} does and when to use it.
+ *
+ * Style hooks: `.sp-{{kebabCase componentName}}`.
+ */
+export function {{pascalCase componentName}}({ children, className, ...rest }: {{pascalCase componentName}}Props) {
+  return (
+    <div {...rest} className={cx('sp-{{kebabCase componentName}}', className)}>
+      {children}
+    </div>
+  );
+}
