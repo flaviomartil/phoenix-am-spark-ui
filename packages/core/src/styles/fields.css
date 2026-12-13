@@ -108,7 +108,7 @@
 .sp-dropdown__input:disabled { color: var(--spark-text-disabled); }
 .sp-dropdown__icon,
 .sp-dropdown__chevron { display: flex; align-items: center; color: var(--spark-text-secondary); }
-.sp-dropdown__chevron { margin-left: auto; transition: color var(--spark-motion-normal); }
+.sp-dropdown__chevron { margin-inline-end: auto; transition: color var(--spark-motion-normal); }
 .sp-dropdown[data-open] .sp-dropdown__chevron { color: var(--sp-ink); }
 .sp-dropdown__icon svg path,
 .sp-dropdown__chevron svg path { stroke: currentColor; }
@@ -127,7 +127,7 @@
 .sp-dropdown__option::before {
   content: '';
   position: absolute;
-  left: 0.625rem;
+  inset-inline-start: 0.625rem;
   top: 50%;
   width: 6px;
   height: 6px;
@@ -187,7 +187,7 @@
   color: var(--spark-text-primary);
   font: inherit;
   font-size: var(--spark-font-size-medium);
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   transition: border-color var(--spark-motion-normal), box-shadow var(--spark-motion-normal);
 }

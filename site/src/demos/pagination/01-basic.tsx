@@ -2,5 +2,9 @@
 import { Pagination } from '@sparkwire/core';
 
 export default function PaginationDemo() {
-  return <Pagination count={24} defaultPage={6} />;
+  return (
+    <div dir="rtl">
+      <Pagination count={24} defaultPage={6} />
+    </div>
+  );
 }
