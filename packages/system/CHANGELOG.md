@@ -1,5 +1,11 @@
 # @sparkwire/system
 
+## 1.1.1
+
+### Patch Changes
+
+- @sparkwire/styles@1.1.1
+
 ## 1.1.0
 
 ### Patch Changes
