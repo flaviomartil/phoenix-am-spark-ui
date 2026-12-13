@@ -1,7 +1,7 @@
 import React from 'react';
 import { render, screen, within, waitFor, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { Button, Switch, Select, Modal, Tabs, TabList, Tab, TabPanel, Textfield, Field, SparkProvider, Calendar, DatePicker, Tooltip, Slider, Dropdown, Combobox, Menu, LineChart, BarChart, DonutChart, Sparkline, Textarea, Alert, Breadcrumbs, Pagination, paginationRange, TimePicker, parseTime, ToggleGroup, Stepper, FileUpload, formatBytes, Spark, readEnergy, haptic, builtInMessages, Card, Badge, Checkbox } from '..';
+import { Button, Switch, Select, Modal, Tabs, TabList, Tab, TabPanel, Textfield, Field, SparkProvider, Calendar, DatePicker, Tooltip, Slider, Dropdown, Combobox, Menu, LineChart, BarChart, DonutChart, Sparkline, Textarea, Alert, Breadcrumbs, Pagination, paginationRange, TimePicker, parseTime, ToggleGroup, Stepper, FileUpload, formatBytes, Spark, readEnergy, haptic, builtInMessages, Card, Badge, Checkbox, Kbd } from '..';
 
 describe('Switch', () => {
   test('toggles with click and keyboard, and submits its value while on', async () => {
@@ -1053,6 +1053,19 @@ describe('render prop and theme variants', () => {
     const both = screen.getByRole('button', { name: 'Both' });
     expect(both).toHaveClass('btn-danger');
     expect(both).toHaveClass('btn-big');
+  });
+});
+
+describe('Kbd', () => {
+  test('renders children', () => {
+    render(<Kbd>⌘</Kbd>);
+    expect(screen.getByText('⌘')).toBeInTheDocument();
+  });
+  test('renders keys mapping', () => {
+    // jsdom navigator.platform is usually empty; default mapping uses Ctrl for "mod" when not Apple
+    render(<Kbd keys={['mod', 'k']} />);
+    // Should render "Ctrl K" in most test envs (non-mac) or "⌘ K"
+    expect(screen.getByText(/(Ctrl|⌘)\s*K/i)).toBeInTheDocument();
   });
 });
 
