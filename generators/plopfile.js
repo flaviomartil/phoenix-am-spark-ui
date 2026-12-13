@@ -1,16 +1,4 @@
 module.exports = function (plop) {
-
-  // Define a custom pascalCase helper if needed
-  plop.setHelper('pascalCase', (text) => {
-    if (typeof text !== 'string') {
-      console.error('Invalid input for pascalCase:', text);
-      throw new Error('Expected a string input for pascalCase helper');
-    }
-    return text
-      .replace(/(\w)(\w*)/g, (g0, g1, g2) => g1.toUpperCase() + g2.toLowerCase())
-      .replace(/[-_\s]+(.)?/g, (_, c) => (c ? c.toUpperCase() : ''));
-  });
-
   plop.setGenerator('component', {
     description: 'Generate component files',
     prompts: [
@@ -27,10 +15,6 @@ module.exports = function (plop) {
       },
     ],
     actions: [
-      function customAction(answers) {
-        console.log('Debugging: componentName is:', answers.componentName);
-        return 'Custom action executed';
-      },
       {
         type: 'add',
         path: '../packages/core/src/{{pascalCase componentName}}/{{pascalCase componentName}}.tsx',
@@ -38,19 +22,9 @@ module.exports = function (plop) {
       },
       {
         type: 'add',
-        path: '../packages/core/src/{{pascalCase componentName}}/{{pascalCase componentName}}.types.ts',
-        templateFile: './plop-templates/component.types.hbs'
-      },
-      {
-        type: 'add',
         // Docs demo: shows up on the component's page automatically.
         path: '../site/src/demos/{{kebabCase componentName}}/01-basic.tsx',
         templateFile: './plop-templates/component.demo.hbs'
-      },
-      {
-        type: 'add',
-        path: '../packages/core/src/{{pascalCase componentName}}/{{pascalCase componentName}}.styles.ts',
-        templateFile: './plop-templates/component.styles.hbs'
       },
       {
         type: 'add',
@@ -62,6 +36,19 @@ module.exports = function (plop) {
         path: '../packages/core/src/index.ts',
         templateFile: './plop-templates/component.export.hbs',
         separator: '\n'
+      },
+      function printNextSteps(answers) {
+        const name = plop.getHelper('pascalCase')(answers.componentName);
+        const slug = plop.getHelper('kebabCase')(answers.componentName);
+        return [
+          `${name} is created and exported from packages/core/src/index.ts.`,
+          'Still to do:',
+          `  - packages/core/tsup.config.ts: add "${slug}/index": "src/${name}/index.ts"`,
+          `  - packages/core/package.json: add the "./${slug}" exports entry (and typesVersions)`,
+          `  - scripts/entries.mjs: add ['${slug}', ['${name}/${name}.tsx'], '<category>']`,
+          `  - packages/core/src/styles/: write the .sp-${slug} CSS, and import a new file from index.css`,
+          `  - site/src/demos/${slug}/: add more demos and a playground.tsx`,
+        ].join('\n');
       },
     ]
   })

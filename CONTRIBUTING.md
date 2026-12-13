@@ -97,11 +97,10 @@ All built-in labels live in `packages/core/src/internal/messages.tsx`, one table
 
 Open an issue first with the proposed name and props. Once we've agreed on the API:
 
-1. **Start from the closest existing component**, not from the generator in `generators/` (its templates are out of date and still produce Emotion files). `Alert` is a good model for simple components, `Switch` for inputs and `Tooltip` for overlays.
-2. Create `packages/core/src/<Component>/<Component>.tsx` and an `index.ts` that re-exports the component and its prop types.
+1. **Generate the skeleton**: run `npm run generate:component` and give it a name. It creates `packages/core/src/<Component>/<Component>.tsx` with a named export and a typed props interface, an `index.ts` re-exporting both, a first demo in `site/src/demos/<name>/`, and adds the export to `packages/core/src/index.ts`. It prints the remaining registration steps when it finishes.
+2. **Fill it in**, starting from the closest existing component: `Alert` is a good model for simple components, `Switch` for inputs and `Tooltip` for overlays.
 3. Add its styles to the matching file in `packages/core/src/styles/` (or a new file imported from `styles/index.css`), using `.sp-<component>` class names.
-4. Register it:
-   - export it from `packages/core/src/index.ts`
+4. Register it (the generator prints this list too):
    - add an entry in `packages/core/tsup.config.ts` and a subpath in the `exports` of `packages/core/package.json`, so `@sparkwire/core/<component>` works
    - add a row to `ENTRIES` in `scripts/entries.mjs`, so its docs and API reference are generated
 5. Document it: `site/src/content/<page>.md`, at least two demos in `site/src/demos/<page>/` and a `playground.tsx`.
