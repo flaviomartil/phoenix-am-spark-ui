@@ -1,5 +1,13 @@
 # @sparkwire/core
 
+## 1.1.1
+
+### Patch Changes
+
+- 412d040: Types for `@sparkwire/core/kbd` and `@sparkwire/core/separator` now resolve in projects that use `moduleResolution: "node"`.
+- @sparkwire/icons@1.1.1
+  - @sparkwire/utils@1.1.1
+
 ## 1.1.0
 
 ### Minor Changes
