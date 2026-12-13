@@ -46,7 +46,7 @@
 .sp-switch__pivot { position: relative; width: var(--sp-lever); height: var(--sp-h); }
 .sp-switch__lever {
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   top: 50%;
   width: var(--sp-lever);
   height: 4px;
@@ -147,7 +147,7 @@
 }
 .sp-checkbox__input:disabled:checked + .sp-checkbox__box { background: var(--spark-surface-border-strong); }
 .sp-checkbox__helper {
-  padding-left: calc(var(--sp-box) + 10px);
+  padding-inline-start: calc(var(--sp-box) + 10px);
   font-size: var(--spark-font-size-small);
   color: var(--spark-text-secondary);
 }

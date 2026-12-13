@@ -20,7 +20,7 @@
   box-shadow: var(--spark-shadow-large), 0 0 24px color-mix(in srgb, var(--spark-energy-current) 12%, transparent);
   transform: translateY(-2px);
 }
-.sp-card__current { position: absolute; left: 0; right: 0; top: 0; height: 2px; }
+.sp-card__current { position: absolute; inset-inline-start: 0; inset-inline-end: 0; top: 0; height: 2px; }
 .sp-card__header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.875rem; }
 .sp-card__heading { flex: 1; min-width: 0; }
 .sp-card__title { margin: 0; font-size: 1rem; font-weight: 700; line-height: 1.3; }
