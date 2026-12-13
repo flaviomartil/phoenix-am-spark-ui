@@ -1,5 +1,27 @@
 # @sparkwire/core
 
+## 1.1.1
+
+### Patch Changes
+
+- 412d040: Types for `@sparkwire/core/kbd` and `@sparkwire/core/separator` now resolve in projects that use `moduleResolution: "node"`.
+- @sparkwire/icons@1.1.1
+  - @sparkwire/utils@1.1.1
+
+## 1.1.0
+
+### Minor Changes
+
+- 8266774: Add Bengali (`bn`) as a built-in language, with Bengali digits and dates from `Intl` for locales such as `bn-IN`.
+- aaeeb6f: Add Marathi (`mr`) as a built-in language, with Devanagari labels and dates from `Intl` for locales such as `mr-IN`.
+- 69b76d0: Add `Separator`: a horizontal or vertical divider with an optional label such as "or", announced as a separator unless `decorative`.
+
+### Patch Changes
+
+- 504d299: Buttons and the shared focus ring now stay visible in Windows High Contrast (forced-colors) mode: text and outlined buttons get a border, disabled buttons use GrayText, and focus uses Highlight.
+- @sparkwire/icons@1.1.0
+  - @sparkwire/utils@1.1.0
+
 ## 1.0.1
 
 ### Patch Changes

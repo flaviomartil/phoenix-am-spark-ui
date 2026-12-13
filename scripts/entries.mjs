@@ -37,6 +37,8 @@ export const ENTRIES = [
   ['card', ['Card/Card.tsx'], 'data-display-card'],
   ['avatar', ['Avatar/Avatar.tsx'], 'data-display-avatar'],
   ['indicators', ['Indicators/Indicators.tsx'], 'feedback-badge'],
+  ['kbd', ['Kbd/Kbd.tsx'], 'feedback-badge'],
+  ['separator', ['Separator/Separator.tsx'], 'data-display-card'],
   ['provider', ['Provider/SparkProvider.tsx'], 'foundations-customization'],
   ['base', ['base/ButtonBase.tsx', 'base/InputBase.tsx', 'base/Popover.tsx', 'base/ListBox.tsx', 'base/Overlay.tsx'], 'foundations-base-components'],
 ];

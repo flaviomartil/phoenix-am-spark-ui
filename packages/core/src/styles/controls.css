@@ -46,7 +46,7 @@
 .sp-switch__pivot { position: relative; width: var(--sp-lever); height: var(--sp-h); }
 .sp-switch__lever {
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   top: 50%;
   width: var(--sp-lever);
   height: 4px;
@@ -147,11 +147,62 @@
 }
 .sp-checkbox__input:disabled:checked + .sp-checkbox__box { background: var(--spark-surface-border-strong); }
 .sp-checkbox__helper {
-  padding-left: calc(var(--sp-box) + 10px);
+  padding-inline-start: calc(var(--sp-box) + 10px);
   font-size: var(--spark-font-size-small);
   color: var(--spark-text-secondary);
 }
 .sp-checkbox[data-invalid] .sp-checkbox__helper { color: var(--sp-ink); }
+
+/* Windows High Contrast (forced colors). Glow goes away; the track/box
+   border, checked state and focus ring use system colours instead.
+   Off is CanvasText, on/checked is Highlight, disabled is GrayText. */
+@media (forced-colors: active) {
+  .sp-switch { --sp-live: CanvasText; color: CanvasText; }
+  .sp-switch[data-state='on'] { --sp-live: Highlight; }
+  .sp-switch[data-disabled] { --sp-live: GrayText; color: GrayText; }
+  .sp-switch__control { color: ButtonText; }
+  .sp-switch[data-disabled] .sp-switch__control { color: GrayText; }
+  .sp-switch__control:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  .sp-switch__node { background: CanvasText; }
+  .sp-switch[data-disabled] .sp-switch__node { background: GrayText; }
+  .sp-switch__wire,
+  .sp-switch__lever { background: var(--sp-live); box-shadow: none; }
+  .sp-switch[data-state='on'] .sp-switch__lever { box-shadow: none; }
+  .sp-switch__bulb { border-color: CanvasText; background: Canvas; box-shadow: none; }
+  .sp-switch[data-state='on']:not([data-disabled]) .sp-switch__bulb {
+    background: Highlight;
+    border-color: Highlight;
+    box-shadow: none;
+  }
+  .sp-switch[data-disabled] .sp-switch__bulb { border-color: GrayText; background: Canvas; }
+
+  .sp-checkbox__box { border-color: CanvasText; background: Canvas; box-shadow: none; }
+  .sp-checkbox[data-invalid] .sp-checkbox__box { border-color: CanvasText; }
+  .sp-checkbox__input:hover:not(:disabled) + .sp-checkbox__box { border-color: Highlight; }
+  .sp-checkbox__input:checked + .sp-checkbox__box,
+  .sp-checkbox__input:indeterminate + .sp-checkbox__box {
+    background: Highlight;
+    border-color: Highlight;
+    box-shadow: none;
+  }
+  .sp-checkbox__box svg { stroke: HighlightText; }
+  .sp-checkbox__input:focus-visible + .sp-checkbox__box { outline: 2px solid Highlight; outline-offset: 2px; }
+  .sp-checkbox[data-disabled] .sp-checkbox__row { color: GrayText; }
+  .sp-checkbox[data-disabled] .sp-checkbox__helper { color: GrayText; }
+  .sp-checkbox[data-invalid] .sp-checkbox__helper { color: CanvasText; }
+  .sp-checkbox__input:disabled + .sp-checkbox__box {
+    border-color: GrayText;
+    background: Canvas;
+    box-shadow: none;
+  }
+  .sp-checkbox__input:disabled:checked + .sp-checkbox__box,
+  .sp-checkbox__input:disabled:indeterminate + .sp-checkbox__box {
+    border-color: GrayText;
+    background: Canvas;
+    box-shadow: none;
+  }
+  .sp-checkbox__input:disabled + .sp-checkbox__box svg { stroke: GrayText; }
+}
 
 /* ------------------------------------------------------------- RadioGroup */
 .sp-radio-group {

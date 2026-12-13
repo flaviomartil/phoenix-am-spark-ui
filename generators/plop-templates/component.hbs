@@ -1,8 +1,23 @@
 import React from 'react';
-import { {{pascalCase componentName}}PropsBase } from './{{pascalCase componentName}}.types';
+import { useDefaults, slot, ClassNames } from '../internal/defaults';
 
-const {{pascalCase componentName}} = (props: {{pascalCase componentName}}PropsBase) => {
-  return <></>;
-};
+export interface {{pascalCase componentName}}Props extends React.HTMLAttributes<HTMLDivElement> {
+  /** The content shown inside the {{pascalCase componentName}}. */
+  children?: React.ReactNode;
+  /** Extra class names for the component's inner parts, keyed by part name. */
+  classNames?: ClassNames<'root'>;
+}
 
-export default {{pascalCase componentName}};
+/**
+ * {{{summary}}}
+ *
+ * Style hooks: `.sp-{{kebabCase componentName}}`.
+ */
+export function {{pascalCase componentName}}(inProps: {{pascalCase componentName}}Props) {
+  const { children, className, classNames, ...rest } = useDefaults('{{pascalCase componentName}}', inProps);
+  return (
+    <div {...rest} className={slot('sp-{{kebabCase componentName}}', classNames, 'root', className)}>
+      {children}
+    </div>
+  );
+}
