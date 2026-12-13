@@ -127,6 +127,11 @@
       "import": "./dist/input-base/index.mjs",
       "require": "./dist/input-base/index.js"
     },
+    "./kbd": {
+      "types": "./dist/kbd/index.d.ts",
+      "import": "./dist/kbd/index.mjs",
+      "require": "./dist/kbd/index.js"
+    },
     "./menu": {
       "types": "./dist/menu/index.d.ts",
       "import": "./dist/menu/index.mjs",

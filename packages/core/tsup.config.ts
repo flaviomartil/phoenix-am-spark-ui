@@ -13,6 +13,7 @@ export default defineConfig({
     'toggle-group/index': 'src/ToggleGroup/index.ts',
     'stepper/index': 'src/Stepper/index.ts',
     'file-upload/index': 'src/FileUpload/index.ts',
+    'kbd/index': 'src/Kbd/index.ts',
     'charts/index': 'src/Charts/index.ts',
     'number-field/index': 'src/NumberField/index.ts',
     'sidebar/index': 'src/Sidebar/index.ts',
